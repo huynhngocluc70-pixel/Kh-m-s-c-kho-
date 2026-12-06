@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký khám bệnh cho chó</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(180deg, #b8bec4 0%, #8e959c 100%);
+      padding: 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      border-radius: 2px;
+    }
+
+    h1 {
+      margin: 0 0 26px 0;
+      font-size: 26px;
+      font-weight: 500;
+      color: #1f1f1f;
+      text-align: center;
+      letter-spacing: -0.3px;
+    }
+
+    .label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 12px;
+    }
+
+    .select-box {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      color: #333;
+      background-color: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .select-box:focus {
+      border-color: #4a90e2;
+    }
+
+    .captcha-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #d3d3d3;
+      background-color: #f9f9f9;
+      padding: 14px 16px;
+      border-radius: 3px;
+      user-select: none;
+    }
+
+    .captcha-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-container {
+      width: 28px;
+      height: 28px;
+      border: 2px solid #c1c1c1;
+      background: #fff;
+      border-radius: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .checkbox-container:hover {
+      border-color: #999;
+    }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #e3e3e3;
+      border-top: 3px solid #4a90e2;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .checkmark {
+      display: none;
+      color: #009e55;
+      font-size: 22px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .captcha-text {
+      font-size: 16px;
+      color: #222;
+      font-weight: 400;
+    }
+
+    .captcha-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #555;
+      font-size: 9px;
+    }
+
+    .captcha-logo svg {
+      width: 32px;
+      height: 32px;
+      margin-bottom: 2px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background-color: #1a73e8;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: #1557b0;
+    }
+
+    .result-message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      background-color: #e6f4ea;
+      border: 1px solid #ceead6;
+      color: #137333;
+      border-radius: 4px;
+      font-size: 15px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .error-message {
+      display: none;
+      margin-top: 12px;
+      color: #d93025;
+      font-size: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Đăng ký khám bệnh cho chó</h1>
+
+    <label class="label" for="service">Chọn dịch vụ khám bệnh:</label>
+    <select id="service" class="select-box">
+      <option value="Khám tổng quát">Khám tổng quát</option>
+      <option value="Tiêm phòng dại">Tiêm phòng dại</option>
+      <option value="Tẩy giun & Trị ve rận">Tẩy giun &amp; Trị ve rận</option>
+      <option value="Siêu âm & Xét nghiệm máu">Siêu âm &amp; Xét nghiệm máu</option>
+      <option value="Cắt tỉa lông & Spa">Cắt tỉa lông &amp; Spa</option>
+      <option value="Khám tâm lý (Hay sủa bậy)">Khám tâm lý (Hay sủa bậy)</option>
+    </select>
+
+    <div class="captcha-box">
+      <div class="captcha-left" onclick="verifyDog()">
+        <div class="checkbox-container" id="box">
+          <div class="spinner" id="spinner"></div>
+          <span class="checkmark" id="checkmark">✓</span>
+        </div>
+        <span class="captcha-text">Xác nhận bạn là chó</span>
+      </div>
+
+      <div class="captcha-logo">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 8C18.7 8 8 18.7 8 32H16C16 23.2 23.2 16 32 16C38.1 16 43.4 19.4 46.1 24.4L39 31.5H56V14.5L51.8 18.7C47.5 12.2 40.2 8 32 8Z" fill="#4A90E2"/>
+          <path d="M48 32C48 40.8 40.8 48 32 48C25.9 48 20.6 44.6 17.9 39.6L25 32.5H8V49.5L12.2 45.3C16.5 51.8 23.8 56 32 56C45.3 56 56 45.3 56 32H48Z" fill="#7B8A97"/>
+        </svg>
+        <span>reDOGCHA</span>
+      </div>
+    </div>
+
+    <div class="error-message" id="errorMsg">Vui lòng tích xác nhận bạn là chó trước khi đăng ký!</div>
+
+    <button class="submit-btn" onclick="submitForm()">Hoàn tất đăng ký</button>
+
+    <div class="result-message" id="resultMsg"></div>
+  </div>
+
+  <script>
+    let isVerified = false;
+    let isVerifying = false;
+
+    function verifyDog() {
+      if (isVerified || isVerifying) return;
+      isVerifying = true;
+
+      const spinner = document.getElementById('spinner');
+      const checkmark = document.getElementById('checkmark');
+      const box = document.getElementById('box');
+      const errorMsg = document.getElementById('errorMsg');
+
+      errorMsg.style.display = 'none';
+      spinner.style.display = 'block';
+
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        box.style.border = 'none';
+        checkmark.style.display = 'block';
+        isVerified = true;
+        isVerifying = false;
+      }, 900);
+    }
+
+    function submitForm() {
+      const service = document.getElementById('service').value;
+      const resultMsg = document.getElementById('resultMsg');
+      const errorMsg = document.getElementById('errorMsg');
+
+      if (!isVerified) {
+        errorMsg.style.display = 'block';
+        resultMsg.style.display = 'none';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      resultMsg.style.display = 'block';
+      resultMsg.innerHTML = `<strong>Gâu gâu! Xác nhận thành công!</strong><br>Bạn đã đăng ký dịch vụ <b>"${service}"</b>.<br>Vui lòng chuẩn bị vòng cổ và đến đúng giờ nhé! 🐶`;
+    }
+  </script>
+
+</body>
+</html>
